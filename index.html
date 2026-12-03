@@ -767,6 +767,10 @@ src="https://www.facebook.com/tr?id=1495316694807740&ev=PageView&noscript=1"
   .cal-d.off { background: var(--grey-light); color: #aaa; text-decoration: line-through; border-color: var(--grey-light); }
   .cal-d.mid { background: rgba(27,58,107,.1); border-color: rgba(27,58,107,.1); }
   .cal-d.sel { background: var(--blue-deep); color: #fff; border-color: var(--blue-deep); }
+  .cal-d.dep-ok { border: 1.5px solid var(--gold); color: var(--blue-deep); position: relative; }
+  .cal-d.dep-ok.off { background: #fff; color: var(--blue-deep); text-decoration: none; border-color: var(--gold); }
+  .cal-d.dep-ok.off:after { content: "départ"; position: absolute; bottom: 2px; left: 0; right: 0; font-size: .5rem; letter-spacing: .04em; text-transform: uppercase; color: var(--gold-dark); text-decoration: none; }
+  .cal-d.dep-no { opacity: .45; }
   .cal-legend { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin-top: 1.6rem; font-size: .74rem; color: var(--grey); }
   .cal-legend i { display: inline-block; width: 12px; height: 12px; margin-right: .45rem; vertical-align: -2px; border: 1px solid var(--grey-light); }
   .cal-msg { font-size: .78rem; color: var(--gold-dark); margin-top: 1rem; min-height: 1.2em; }
@@ -850,6 +854,7 @@ src="https://www.facebook.com/tr?id=1495316694807740&ev=PageView&noscript=1"
             <span><i style="background:#fff"></i>Disponible</span>
             <span><i style="background:var(--grey-light)"></i>Réservé</span>
             <span><i style="background:var(--blue-deep);border-color:var(--blue-deep)"></i>Vos dates</span>
+            <span><i style="background:#fff;border:1.5px solid var(--gold)"></i>Départ possible</span>
           </div>
           <div class="cal-msg" id="calMsg"></div>
           <div class="cal-price" id="calPrice"><span class="cp-l" id="cpL"></span><span class="cp-v" id="cpV"></span></div>
@@ -995,6 +1000,7 @@ src="https://www.facebook.com/tr?id=1495316694807740&ev=PageView&noscript=1"
       if (arrival && ds === arrival) cls += ' sel';
       else if (departure && ds === departure) cls += ' sel';
       else if (arrival && departure && ds > arrival && ds < departure) cls += ' mid';
+      if (arrival && !departure && ds > arrival && ds >= today) cls += rangeFree(arrival, ds) ? ' dep-ok' : ' dep-no';
       html += '<button type="button" class="' + cls + '" data-d="' + ds + '"' + (ds < today ? ' disabled' : '') + '>' + n + '</button>';
     }
     $('calDays').innerHTML = html;
@@ -1025,6 +1031,7 @@ src="https://www.facebook.com/tr?id=1495316694807740&ev=PageView&noscript=1"
       msg('Une des nuits de cette période est déjà réservée. Choisissez d’autres dates.');
       if (!booked[ds]) { arrival = ds; departure = null; }
     }
+    if (arrival && !departure && !$('calMsg').textContent) msg('Arrivée : ' + fmt(arrival) + ' — choisissez maintenant votre jour de départ (cases cerclées d’or).');
     update(); render();
   }
 
