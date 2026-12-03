@@ -760,16 +760,17 @@ src="https://www.facebook.com/tr?id=1495316694807740&ev=PageView&noscript=1"
   .cal-arrow:disabled { opacity: .3; cursor: default; }
   .cal-dow, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
   .cal-dow div { text-align: center; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--grey); padding-bottom: .4rem; }
-  .cal-months { display: block; }
-  .cal-mt { margin-bottom: 1.1rem; display: none; font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--blue-deep); text-transform: capitalize; text-align: center; margin-bottom: .9rem; }
-  .cal-m + .cal-m { display: none; }
+  .cal-months { display: block; max-height: 460px; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 4px; }
+  .cal-m { margin-bottom: 1.6rem; }
+  .cal-mt { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--blue-deep); text-transform: capitalize; text-align: left; margin-bottom: 1.1rem; }
+  .cal-head { display: none; }
   @media (min-width: 1000px) {
     .res-grid { grid-template-columns: 1.55fr .85fr; }
+    .cal-head { display: flex; margin-bottom: -2.4rem; position: relative; z-index: 2; }
     .cal-month { visibility: hidden; }
-    .cal-head { margin-bottom: -2.4rem; position: relative; z-index: 2; }
-    .cal-months { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem; }
-    .cal-m + .cal-m { display: block; }
-    .cal-mt { display: block; }
+    .cal-months { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem; max-height: none; overflow: visible; padding-right: 0; }
+    .cal-mt { text-align: center; }
+    .cal-m { margin-bottom: 0; }
     .cal-dow, .cal-days { gap: 6px; }
   }
   .cal-d { aspect-ratio: 1.15; display: flex; align-items: center; justify-content: center; font-size: .9rem; border: 1px solid var(--grey-light); background: #fff; color: var(--charcoal); cursor: pointer; font-family: 'Jost', sans-serif; padding: 0; transition: border-color .2s, background .2s; }
@@ -1020,9 +1021,11 @@ src="https://www.facebook.com/tr?id=1495316694807740&ev=PageView&noscript=1"
   function render() {
     var y = view.getFullYear(), m = view.getMonth();
     $('calMonth').textContent = view.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
-    var nx = new Date(y, m + 1, 1);
-    $('calDays').innerHTML = monthHtml(y, m) + monthHtml(nx.getFullYear(), nx.getMonth());
     var min = new Date(); min.setDate(1);
+    var nMonths = wideMq.matches ? 2 : 12;
+    var mh = '';
+    for (var k = 0; k < nMonths; k++) { var nx = new Date(y, m + k, 1); mh += monthHtml(nx.getFullYear(), nx.getMonth()); }
+    $('calDays').innerHTML = mh;
     $('calPrev').disabled = (y === min.getFullYear() && m === min.getMonth());
     var max = new Date(min.getFullYear(), min.getMonth() + 12, 1);
     $('calNext').disabled = (new Date(y, m + (wideMq.matches ? 2 : 1), 1) >= max);
