@@ -424,6 +424,9 @@
   .nav-links a:hover { color: var(--gold); }
   .nav-cta { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white); background: var(--gold); padding: 0.65rem 1.5rem; text-decoration: none; transition: all 0.3s; }
   .nav-cta:hover { background: #b8904a; }
+  .nav-right { display: flex; align-items: center; gap: .6rem; }
+  .nav-gift { display: none; font-size: .6rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #fff; border: 1px solid var(--gold); padding: .6rem .8rem; text-decoration: none; white-space: nowrap; }
+  nav.scrolled .nav-gift { color: var(--gold-dark); }
 
   /* ─── HERO ─── */
   .hero { position: relative; height: 100vh; min-height: 700px; display: flex; align-items: flex-end; overflow: hidden; }
@@ -590,6 +593,12 @@
   @media (max-width: 900px) {
     nav { padding: 1.2rem 1.5rem; }
     .nav-links { display: none; }
+    .nav-gift { display: inline-block; }
+    .nav-cta { padding: .6rem .8rem; letter-spacing: .12em; }
+    .nav-gift { padding: .6rem .7rem; letter-spacing: .1em; }
+    .nav-logo { font-size: 1rem; letter-spacing: .12em; }
+    .nav-right { gap: .4rem; }
+    nav { padding: 1rem 1rem; }
     section { padding: 3.5rem 1.5rem; }
     .gallery-masonry { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
     .g-item { grid-column: auto !important; grid-row: auto !important; }
@@ -673,7 +682,10 @@ src="https://www.facebook.com/tr?id=1495316694807740&ev=PageView&noscript=1"
     <li><a href="#bons-cadeaux">Bons cadeaux</a></li>
     <li><a href="#reservation">Réserver</a></li>
   </ul>
-  <a href="#reservation" class="nav-cta">Réserver</a>
+  <div class="nav-right">
+    <a href="#bons-cadeaux" class="nav-gift">Cadeau</a>
+    <a href="#reservation" class="nav-cta">Réserver</a>
+  </div>
 </nav>
 
 <!-- ═══ HERO — toutes les photos en slider ═══ -->
