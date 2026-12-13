@@ -375,6 +375,14 @@
     },
     {
       "@type": "Question",
+      "name": "Peut-on offrir un bon cadeau Suite Santorini ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Les bons cadeaux Suite Santorini existent en 5 montants (100, 150, 200, 250 et 300 €). Ils sont payables en ligne, envoyés par WhatsApp, valables 1 an à compter de la date d'achat et utilisables hors juillet et août, selon les disponibilités. Le bénéficiaire contacte simplement la suite avec son nom pour choisir sa date."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Quelle est la politique d'annulation ?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -394,6 +402,7 @@
 </script>
 
 <!-- ═══ PERFORMANCE — Google Fonts optimisé ═══ -->
+<link rel="preconnect" href="https://a0.muscache.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
@@ -654,6 +663,12 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1495316694807740');
 fbq('track', 'PageView');
+// Mémorise la pub d'origine (paramètres utm_ ajoutés aux liens des pubs) pour savoir laquelle amène des réservations
+try {
+  var q = new URLSearchParams(location.search), ut = {};
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function (k) { if (q.get(k)) ut[k] = q.get(k).slice(0, 100); });
+  if (Object.keys(ut).length) sessionStorage.setItem('ssn_utm', JSON.stringify(ut));
+} catch (e) {}
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1495316694807740&ev=PageView&noscript=1"
@@ -691,15 +706,15 @@ src="https://www.facebook.com/tr?id=1495316694807740&ev=PageView&noscript=1"
 <!-- ═══ HERO — toutes les photos en slider ═══ -->
 <section class="hero">
   <div class="hero-slide active" style="background-image:url('https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/ffa9ac66-95ad-4b82-a7a7-18c7eedcf8bf.png?im_w=1200')"></div>
-  <div class="hero-slide" style="background-image:url('img-c876f8d1.webp')"></div>
-  <div class="hero-slide" style="background-image:url('https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/0f733fe4-af0b-49ea-a266-bdda45a0f9c6.png?im_w=1200')"></div>
-  <div class="hero-slide" style="background-image:url('https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/2fd4f7ba-49e3-4a31-a084-08f5ff89ae58.jpeg?im_w=1200')"></div>
-  <div class="hero-slide" style="background-image:url('img-80dbf4d5.webp')"></div>
-  <div class="hero-slide" style="background-image:url('https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/200f2124-af98-4335-a7cd-34e102518d8c.jpeg?im_w=1200')"></div>
-  <div class="hero-slide" style="background-image:url('https://a0.muscache.com/im/pictures/prohost-api/Hosting-1544195021378079668/original/daba91b8-a8e7-4878-8d1a-48808ab0692d.jpeg?im_w=1200')"></div>
-  <div class="hero-slide" style="background-image:url('img-8abe55dc.webp')"></div>
-  <div class="hero-slide" style="background-image:url('img-6c8ca8c4.webp')"></div>
-  <div class="hero-slide" style="background-image:url('https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/64d982f0-6b91-44d4-9110-010949cc7f28.jpeg?im_w=1200')"></div>
+  <div class="hero-slide" data-bg="img-c876f8d1.webp"></div>
+  <div class="hero-slide" data-bg="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/0f733fe4-af0b-49ea-a266-bdda45a0f9c6.png?im_w=1200"></div>
+  <div class="hero-slide" data-bg="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/2fd4f7ba-49e3-4a31-a084-08f5ff89ae58.jpeg?im_w=1200"></div>
+  <div class="hero-slide" data-bg="img-80dbf4d5.webp"></div>
+  <div class="hero-slide" data-bg="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/200f2124-af98-4335-a7cd-34e102518d8c.jpeg?im_w=1200"></div>
+  <div class="hero-slide" data-bg="https://a0.muscache.com/im/pictures/prohost-api/Hosting-1544195021378079668/original/daba91b8-a8e7-4878-8d1a-48808ab0692d.jpeg?im_w=1200"></div>
+  <div class="hero-slide" data-bg="img-8abe55dc.webp"></div>
+  <div class="hero-slide" data-bg="img-6c8ca8c4.webp"></div>
+  <div class="hero-slide" data-bg="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/64d982f0-6b91-44d4-9110-010949cc7f28.jpeg?im_w=1200"></div>
 
   <div class="hero-content">
     <div class="hero-tag">🇬🇷 Pézenas, Occitanie — Love Room de Luxe</div>
@@ -734,26 +749,26 @@ src="https://www.facebook.com/tr?id=1495316694807740&ev=PageView&noscript=1"
     <h2>Découvrez la <em>Love Room Jacuzzi à Pézenas</em></h2>
   </div>
   <div class="gallery-masonry">
-    <div class="g-item" onclick="openLB(0)"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/ffa9ac66-95ad-4b82-a7a7-18c7eedcf8bf.png?im_w=720" alt="Love room jacuzzi Pézenas vue d'ensemble"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
-    <div class="g-item" onclick="openLB(1)"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/0f733fe4-af0b-49ea-a266-bdda45a0f9c6.png?im_w=720" alt="Suite Santorini, love room à Pézenas"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
-    <div class="g-item" onclick="openLB(2)"><img src="img-c876f8d1.webp" alt="Balnéo romantique"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
-    <div class="g-item" onclick="openLB(3)"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/73257a1b-d4b6-44c6-9d97-6f945ae65860.jpeg?im_w=720" alt="Jacuzzi privatif love room Hérault"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
-    <div class="g-item" onclick="openLB(4)"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/c6a977d0-1259-4dc7-8507-60d93a816013.jpeg?im_w=720" alt="Balnéo ronde à l'éclairage romantique"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
-    <div class="g-item" onclick="openLB(5)"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/01412a00-7dab-48ba-8d77-2e57b6a48126.jpeg?im_w=720" alt="Sauna infrarouge privatif de la Suite Santorini"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
-    <div class="g-item" onclick="openLB(6)"><img src="img-80dbf4d5.webp" alt="Table du repas dans la suite"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
-    <div class="g-item" onclick="openLB(7)"><img src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-1544195021378079668/original/60586805-8fc6-405b-9dd5-2d707022a381.jpeg?im_w=720" alt="Lit rond de la Suite Santorini"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
-    <div class="g-item" onclick="openLB(8)"><img src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-1544195021378079668/original/daba91b8-a8e7-4878-8d1a-48808ab0692d.jpeg?im_w=720" alt="Décoration romantique Suite Santorini Occitanie"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
-    <div class="g-item" onclick="openLB(9)"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/a3882b4c-75ae-4c66-a8d4-889c2b03cc52.jpeg?im_w=720" alt="Double douche design de la Suite Santorini"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
-    <div class="g-item" onclick="openLB(10)"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/2fd4f7ba-49e3-4a31-a084-08f5ff89ae58.jpeg?im_w=720" alt="Décor blanc et bleu inspiré de Santorin"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
-    <div class="g-item" onclick="openLB(11)"><img src="img-8abe55dc.webp" alt="Arche Santorini"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
-    <div class="g-item" onclick="openLB(12)"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/128f71ff-f29c-46d1-8ef0-c8d617566f7c.jpeg?im_w=720" alt="Balançoire décor romantique Pézenas"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
-    <div class="g-item" onclick="openLB(13)"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/4e58c9a9-5bf4-480a-aae7-db35fb852cea.jpeg?im_w=720" alt="Chambre avec lit rond, Suite Santorini"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
-    <div class="g-item" onclick="openLB(14)"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/200f2124-af98-4335-a7cd-34e102518d8c.jpeg?im_w=720" alt="Suite jacuzzi Hérault vue nuit"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
-    <div class="g-item" onclick="openLB(15)"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/aac105a3-84b9-40be-8c23-9fa137f41c1d.jpeg?im_w=720" alt="Ambiance nocturne bleutée de la suite"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
-    <div class="g-item" onclick="openLB(16)"><img src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-1544195021378079668/original/09c32d27-69e3-43cd-ac84-33dbb5d39e91.jpeg?im_w=720" alt="Jacuzzi privatif de la Suite Santorini"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
-    <div class="g-item" onclick="openLB(17)"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/ca80950a-66f2-4277-9b82-89a1e45d5832.jpeg?im_w=720" alt="Suite jacuzzi Pézenas week-end romantique"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
-    <div class="g-item" onclick="openLB(18)"><img src="img-6c8ca8c4.webp" alt="Salle de bain de la Suite Santorini"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
-    <div class="g-item" onclick="openLB(19)"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/64d982f0-6b91-44d4-9110-010949cc7f28.jpeg?im_w=720" alt="Chambre romantique de la Suite Santorini"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
+    <div class="g-item" onclick="openLB(0)"><img loading="lazy" decoding="async" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/ffa9ac66-95ad-4b82-a7a7-18c7eedcf8bf.png?im_w=720" alt="Love room jacuzzi Pézenas vue d'ensemble"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
+    <div class="g-item" onclick="openLB(1)"><img loading="lazy" decoding="async" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/0f733fe4-af0b-49ea-a266-bdda45a0f9c6.png?im_w=720" alt="Suite Santorini, love room à Pézenas"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
+    <div class="g-item" onclick="openLB(2)"><img loading="lazy" decoding="async" src="img-c876f8d1.webp" alt="Balnéo romantique"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
+    <div class="g-item" onclick="openLB(3)"><img loading="lazy" decoding="async" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/73257a1b-d4b6-44c6-9d97-6f945ae65860.jpeg?im_w=720" alt="Jacuzzi privatif love room Hérault"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
+    <div class="g-item" onclick="openLB(4)"><img loading="lazy" decoding="async" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/c6a977d0-1259-4dc7-8507-60d93a816013.jpeg?im_w=720" alt="Balnéo ronde à l'éclairage romantique"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
+    <div class="g-item" onclick="openLB(5)"><img loading="lazy" decoding="async" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/01412a00-7dab-48ba-8d77-2e57b6a48126.jpeg?im_w=720" alt="Sauna infrarouge privatif de la Suite Santorini"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
+    <div class="g-item" onclick="openLB(6)"><img loading="lazy" decoding="async" src="img-80dbf4d5.webp" alt="Table du repas dans la suite"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
+    <div class="g-item" onclick="openLB(7)"><img loading="lazy" decoding="async" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-1544195021378079668/original/60586805-8fc6-405b-9dd5-2d707022a381.jpeg?im_w=720" alt="Lit rond de la Suite Santorini"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
+    <div class="g-item" onclick="openLB(8)"><img loading="lazy" decoding="async" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-1544195021378079668/original/daba91b8-a8e7-4878-8d1a-48808ab0692d.jpeg?im_w=720" alt="Décoration romantique Suite Santorini Occitanie"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
+    <div class="g-item" onclick="openLB(9)"><img loading="lazy" decoding="async" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/a3882b4c-75ae-4c66-a8d4-889c2b03cc52.jpeg?im_w=720" alt="Double douche design de la Suite Santorini"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
+    <div class="g-item" onclick="openLB(10)"><img loading="lazy" decoding="async" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/2fd4f7ba-49e3-4a31-a084-08f5ff89ae58.jpeg?im_w=720" alt="Décor blanc et bleu inspiré de Santorin"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
+    <div class="g-item" onclick="openLB(11)"><img loading="lazy" decoding="async" src="img-8abe55dc.webp" alt="Arche Santorini"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
+    <div class="g-item" onclick="openLB(12)"><img loading="lazy" decoding="async" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/128f71ff-f29c-46d1-8ef0-c8d617566f7c.jpeg?im_w=720" alt="Balançoire décor romantique Pézenas"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
+    <div class="g-item" onclick="openLB(13)"><img loading="lazy" decoding="async" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/4e58c9a9-5bf4-480a-aae7-db35fb852cea.jpeg?im_w=720" alt="Chambre avec lit rond, Suite Santorini"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
+    <div class="g-item" onclick="openLB(14)"><img loading="lazy" decoding="async" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/200f2124-af98-4335-a7cd-34e102518d8c.jpeg?im_w=720" alt="Suite jacuzzi Hérault vue nuit"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
+    <div class="g-item" onclick="openLB(15)"><img loading="lazy" decoding="async" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/aac105a3-84b9-40be-8c23-9fa137f41c1d.jpeg?im_w=720" alt="Ambiance nocturne bleutée de la suite"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
+    <div class="g-item" onclick="openLB(16)"><img loading="lazy" decoding="async" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-1544195021378079668/original/09c32d27-69e3-43cd-ac84-33dbb5d39e91.jpeg?im_w=720" alt="Jacuzzi privatif de la Suite Santorini"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
+    <div class="g-item" onclick="openLB(17)"><img loading="lazy" decoding="async" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/ca80950a-66f2-4277-9b82-89a1e45d5832.jpeg?im_w=720" alt="Suite jacuzzi Pézenas week-end romantique"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
+    <div class="g-item" onclick="openLB(18)"><img loading="lazy" decoding="async" src="img-6c8ca8c4.webp" alt="Salle de bain de la Suite Santorini"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
+    <div class="g-item" onclick="openLB(19)"><img loading="lazy" decoding="async" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/64d982f0-6b91-44d4-9110-010949cc7f28.jpeg?im_w=720" alt="Chambre romantique de la Suite Santorini"><div class="g-overlay"><div class="g-zoom">⊕</div></div></div>
   </div>
 </div>
 
@@ -761,7 +776,7 @@ src="https://www.facebook.com/tr?id=1495316694807740&ev=PageView&noscript=1"
 <section id="about">
   <div class="about-section">
     <div class="about-image reveal">
-      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/ca80950a-66f2-4277-9b82-89a1e45d5832.jpeg?im_w=720" alt="Chambre Suite Santorini">
+      <img loading="lazy" decoding="async" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/ca80950a-66f2-4277-9b82-89a1e45d5832.jpeg?im_w=720" alt="Chambre Suite Santorini">
       <div class="about-badge"><div class="badge-num">★4,99</div><div class="badge-text">Coup de cœur Airbnb</div></div>
     </div>
     <div class="about-text reveal">
@@ -797,6 +812,12 @@ src="https://www.facebook.com/tr?id=1495316694807740&ev=PageView&noscript=1"
   .cal-dow, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
   .cal-dow div { text-align: center; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--grey); padding-bottom: .4rem; }
   .cal-months { display: block; }
+  .res-proof { display: block; max-width: 560px; margin: 1.6rem auto 0; padding: 1rem 1.2rem; background: #fff; border: 1px solid rgba(201,169,110,.45); text-decoration: none; color: inherit; text-align: center; }
+  .res-proof .rp-stars { display: block; color: var(--gold); letter-spacing: .25em; font-size: .85rem; margin-bottom: .3rem; }
+  .res-proof .rp-note { display: block; font-size: .8rem; color: var(--charcoal); margin-bottom: .45rem; }
+  .res-proof .rp-note b { color: var(--blue-deep); font-weight: 500; }
+  .res-proof .rp-quote { display: block; font-size: .8rem; font-style: italic; font-weight: 300; line-height: 1.6; color: #4A4A4A; }
+  .res-proof .rp-quote i { font-style: normal; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); margin-left: .3rem; }
   .cal-more { display: block; width: 100%; margin: .2rem 0 1.2rem; padding: .85rem; background: transparent; border: 1px solid var(--gold); color: var(--blue-deep); font-family: 'Jost', sans-serif; font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; cursor: pointer; }
   .cal-m { margin-bottom: 1.6rem; }
   .cal-mt { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--blue-deep); text-transform: capitalize; text-align: left; margin-bottom: 1.1rem; }
@@ -888,6 +909,11 @@ src="https://www.facebook.com/tr?id=1495316694807740&ev=PageView&noscript=1"
       <div class="section-label">Réservation directe</div>
       <h2>Réservez votre <em>Love Room Jacuzzi à Pézenas</em></h2>
       <p>Disponibilités en direct, aucune commission. Ajoutez les attentions qui rendront votre nuit inoubliable.</p>
+      <a href="#reviews" class="res-proof">
+        <span class="rp-stars">★★★★★</span>
+        <span class="rp-note"><b>4,99 / 5</b> · 110 avis voyageurs · Superhost</span>
+        <span class="rp-quote">« Le logement est SUBLIME et je pèse mes mots. Un véritable coup de cœur. » <i>Morgan</i></span>
+      </a>
     </div>
 
     <div class="res-grid" style="margin-top:2.6rem;">
@@ -1187,7 +1213,8 @@ src="https://www.facebook.com/tr?id=1495316694807740&ev=PageView&noscript=1"
     // Suivi Meta : le visiteur a choisi ses dates et clique sur Réserver (sert à la relance publicitaire)
     try {
       if (typeof fbq === 'function') {
-        fbq('track', 'InitiateCheckout', { content_name: 'Suite Santorini', num_items: nights(arrival, departure), currency: 'EUR' });
+        var ut = {}; try { ut = JSON.parse(sessionStorage.getItem('ssn_utm') || '{}'); } catch (e2) {}
+        fbq('track', 'InitiateCheckout', Object.assign({ content_name: 'Suite Santorini', num_items: nights(arrival, departure), currency: 'EUR' }, ut));
       }
     } catch (e) {}
     setTimeout(leave, 300); // laisse partir l'évènement avant de quitter la page
@@ -1250,7 +1277,7 @@ src="https://www.facebook.com/tr?id=1495316694807740&ev=PageView&noscript=1"
     </div>
     </div>
     <div class="about-image reveal" style="max-width:420px;max-height:380px;margin-left:auto;">
-      <img src="img-916ef4d5.webp" alt="Décoration romantique attentions Suite Santorini" style="width:100%;height:380px;object-fit:cover;">
+      <img loading="lazy" decoding="async" src="img-916ef4d5.webp" alt="Décoration romantique attentions Suite Santorini" style="width:100%;height:380px;object-fit:cover;">
       <div class="about-badge"><div class="badge-num">🌹</div><div class="badge-text">Sur mesure</div></div>
     </div>
     <div class="extras-grid" style="grid-column:1/-1;">
@@ -1402,6 +1429,11 @@ src="https://www.facebook.com/tr?id=1495316694807740&ev=PageView&noscript=1"
     
 
     <div style="background:var(--white);padding:1.6rem 2rem;border-left:3px solid var(--gold);">
+      <div style="font-weight:500;color:var(--blue-deep);margin-bottom:.5rem;">Peut-on offrir un bon cadeau Suite Santorini ?</div>
+      <div style="font-size:.85rem;color:var(--grey);line-height:1.7;">Oui. Les bons cadeaux Suite Santorini existent en 5 montants (100, 150, 200, 250 et 300 €). Ils sont payables en ligne, envoyés par WhatsApp, valables 1 an à compter de la date d'achat et utilisables hors juillet et août, selon les disponibilités. Le bénéficiaire contacte simplement la suite avec son nom pour choisir sa date. <a href="#bons-cadeaux" style="color:var(--blue-deep);">Voir les bons cadeaux</a></div>
+    </div>
+
+    <div style="background:var(--white);padding:1.6rem 2rem;border-left:3px solid var(--gold);">
       <div style="font-weight:500;color:var(--blue-deep);margin-bottom:.5rem;">Quelle est la politique d'annulation ?</div>
       <div style="font-size:.85rem;color:var(--grey);line-height:1.7;">Annulation gratuite : 100 % des sommes prépayées sont remboursées si vous annulez au moins 5 jours avant l'arrivée. Passé ce délai, le séjour n'est pas remboursable. Une empreinte bancaire de 250 € est prise le jour de l'arrivée (caution, non prélevée) et libérée 2 jours après le départ. Une question avant de réserver ? Écrivez-nous sur WhatsApp au 07 43 52 08 48.</div>
     </div>
@@ -1508,6 +1540,9 @@ const photos = [
 
 // ── Hero slider ──
 const slides = document.querySelectorAll('.hero-slide');
+// Les diapos suivantes ne se chargent qu'une fois la page affichée (page plus rapide pour les visiteurs)
+function loadSlide(el){ if (el && el.dataset.bg) { el.style.backgroundImage = "url('" + el.dataset.bg + "')"; el.removeAttribute('data-bg'); } }
+window.addEventListener('load', function () { setTimeout(function () { slides.forEach(loadSlide); }, 1200); });
 const dotsEl = document.getElementById('dots');
 let curr = 0;
 slides.forEach((_, i) => {
@@ -1520,6 +1555,7 @@ function goTo(n) {
   slides[curr].classList.remove('active');
   dotsEl.children[curr].classList.remove('active');
   curr = n;
+  loadSlide(slides[curr]);
   slides[curr].classList.add('active');
   dotsEl.children[curr].classList.add('active');
 }
