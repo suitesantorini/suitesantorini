@@ -384,6 +384,22 @@
     },
     {
       "@type": "Question",
+      "name": "Peut-on cuisiner dans la suite ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, la suite dispose d'un coin cuisine équipé : frigo avec compartiment congélateur, micro-ondes, plaque à induction, casseroles, poêles, assiettes, verres, couverts et tire-bouchon. Il n'y a pas de four. Vous pouvez préparer un dîner en amoureux, ou commander nos attentions (décoration romantique, champagne, packs sucré et salé) livrées directement dans la suite."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qu'y a-t-il dans la suite à mon arrivée ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "À votre arrivée, vous trouvez dans la suite : des capsules de café, des sachets de thé, une bouteille d'eau, un gâteau d'accueil, ainsi que de l'huile d'olive, du sel, du poivre et du sucre. Une cafetière et une bouilloire sont à votre disposition."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Quelle est la politique d'annulation ?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -525,6 +541,11 @@
   .amenities-section { background: linear-gradient(180deg, #0F2647 0%, var(--blue-deep) 100%); color: var(--white); }
   .amenities-section h2 { color: var(--white); }
   .amenities-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 3rem; }
+  .dine-box { max-width: 640px; margin: 2.5rem auto 0; padding: 1.8rem 2rem; text-align: center; border: 1px solid rgba(201,169,110,.45); background: rgba(255,255,255,.04); }
+  .dine-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 300; color: var(--white); margin-bottom: .6rem; }
+  .dine-box p { font-size: .85rem; font-weight: 300; line-height: 1.7; color: rgba(255,255,255,.78); margin-bottom: 1rem; }
+  .dine-link { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); text-decoration: none; }
+  .dine-link:hover { text-decoration: underline; }
   .amenity-card { background: rgba(255,255,255,0.04); padding: 2.5rem 1.8rem; transition: background 0.3s; border-top: 1px solid rgba(201,169,110,0.2); }
   .amenity-card:hover { background: rgba(255,255,255,0.09); }
   .amenity-icon { font-size: 2rem; margin-bottom: 1rem; }
@@ -1262,15 +1283,20 @@ src="https://www.facebook.com/tr?id=1495316694807740&ev=PageView&noscript=1"
       <div class="amenity-card reveal"><div class="amenity-icon">🚿</div><div class="amenity-title">Double Douche</div><div class="amenity-desc">Grande douche ouverte au design méditerranéen. Finitions haut de gamme.</div></div>
       <div class="amenity-card reveal"><div class="amenity-icon">🎬</div><div class="amenity-title">Cinéma Privé</div><div class="amenity-desc">Rétroprojecteur grand format. Wifi haut débit inclus.</div></div>
       <div class="amenity-card reveal"><div class="amenity-icon">🅿️</div><div class="amenity-title">Parking Gratuit</div><div class="amenity-desc">Stationnement sur place. Arrivée autonome via boîte à clé sécurisée.</div></div>
-      <div class="amenity-card reveal"><div class="amenity-icon">🍳</div><div class="amenity-title">Coin Cuisine</div><div class="amenity-desc">Cafetière, bouilloire et attentions à disposition pour votre confort.</div></div>
+      <div class="amenity-card reveal"><div class="amenity-icon">🍳</div><div class="amenity-title">Coin Cuisine</div><div class="amenity-desc">Frigo avec compartiment congélateur, micro-ondes, plaque à induction, casseroles, poêles, assiettes, verres, couverts et tire-bouchon. Cafetière et bouilloire à disposition.</div></div>
       <div class="amenity-card reveal"><div class="amenity-icon">🌊</div><div class="amenity-title">Jacuzzi Privé</div><div class="amenity-desc">Disponible toute l'année. Accès exclusif et illimité.</div></div>
       <div class="amenity-card reveal"><div class="amenity-icon">📍</div><div class="amenity-title">Localisation idéale</div><div class="amenity-desc">Cœur de Pézenas. Quelques minutes de la mer et du Cap d'Agde.</div></div>
+    </div>
+    <div class="dine-box reveal">
+      <div class="dine-title">Un dîner en amoureux, sans quitter la suite</div>
+      <p>Coin cuisine équipé, frigo avec congélateur pour rafraîchir votre bouteille : cuisinez à deux, ou laissez-vous gâter avec nos attentions livrées directement dans la suite.</p>
+      <a href="#attentions" class="dine-link">Voir les attentions →</a>
     </div>
   </div>
 </section>
 
 <!-- ═══ EXTRAS ═══ -->
-<section style="background:var(--grey-light);">
+<section id="attentions" style="background:var(--grey-light);">
   <div class="extras-inner about-section extras-hero-grid">
     <div>
     <div class="section-label">Attentions sur mesure</div>
@@ -1438,6 +1464,16 @@ src="https://www.facebook.com/tr?id=1495316694807740&ev=PageView&noscript=1"
     <div style="background:var(--white);padding:1.6rem 2rem;border-left:3px solid var(--gold);">
       <div style="font-weight:500;color:var(--blue-deep);margin-bottom:.5rem;">Peut-on offrir un bon cadeau Suite Santorini ?</div>
       <div style="font-size:.85rem;color:var(--grey);line-height:1.7;">Oui. Les bons cadeaux Suite Santorini existent en 5 montants (100, 150, 200, 250 et 300 €). Ils sont payables en ligne, envoyés par WhatsApp, valables 1 an à compter de la date d'achat et utilisables hors juillet et août, selon les disponibilités. Le bénéficiaire contacte simplement la suite avec son nom pour choisir sa date. <a href="#bons-cadeaux" style="color:var(--blue-deep);">Voir les bons cadeaux</a></div>
+    </div>
+
+    <div style="background:var(--white);padding:1.6rem 2rem;border-left:3px solid var(--gold);">
+      <div style="font-weight:500;color:var(--blue-deep);margin-bottom:.5rem;">Peut-on cuisiner dans la suite ?</div>
+      <div style="font-size:.85rem;color:var(--grey);line-height:1.7;">Oui, la suite dispose d'un coin cuisine équipé : frigo avec compartiment congélateur, micro-ondes, plaque à induction, casseroles, poêles, assiettes, verres, couverts et tire-bouchon. Il n'y a pas de four. Vous pouvez préparer un dîner en amoureux, ou commander nos attentions (décoration romantique, champagne, packs sucré et salé) livrées directement dans la suite.</div>
+    </div>
+
+    <div style="background:var(--white);padding:1.6rem 2rem;border-left:3px solid var(--gold);">
+      <div style="font-weight:500;color:var(--blue-deep);margin-bottom:.5rem;">Qu'y a-t-il dans la suite à mon arrivée ?</div>
+      <div style="font-size:.85rem;color:var(--grey);line-height:1.7;">À votre arrivée, vous trouvez dans la suite : des capsules de café, des sachets de thé, une bouteille d'eau, un gâteau d'accueil, ainsi que de l'huile d'olive, du sel, du poivre et du sucre. Une cafetière et une bouilloire sont à votre disposition.</div>
     </div>
 
     <div style="background:var(--white);padding:1.6rem 2rem;border-left:3px solid var(--gold);">
