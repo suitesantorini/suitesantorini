@@ -584,8 +584,10 @@
   /* ─── FOOTER ─── */
   footer { background: var(--blue-deep); padding: 3rem 4rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
   .footer-social { display: flex; gap: .9rem; justify-content: center; width: 100%; margin: .2rem 0 .4rem; }
-  .footer-social a { display: inline-flex; align-items: center; gap: .45rem; color: rgba(255,255,255,.7); font-size: .72rem; letter-spacing: .08em; text-decoration: none; padding: .45rem .8rem; border: 1px solid rgba(255,255,255,.22); transition: all .3s; }
-  .footer-social a:hover { color: var(--gold); border-color: var(--gold); }
+  .footer-social a { display: inline-flex; align-items: center; gap: .5rem; color: #fff; font-size: .72rem; font-weight: 500; letter-spacing: .08em; text-decoration: none; padding: .55rem 1.1rem; border: 0; transition: transform .25s, filter .25s; }
+  .footer-social a:hover { transform: translateY(-2px); filter: brightness(1.12); }
+  .footer-social a.soc-ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+  .footer-social a.soc-tt { background: #101010; box-shadow: -2px -2px 0 #25f4ee, 2px 2px 0 #fe2c55; }
   .footer-social svg { width: 15px; height: 15px; fill: currentColor; }
   .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 300; letter-spacing: 0.15em; color: var(--white); }
   footer p { font-size: 0.68rem; color: rgba(255,255,255,0.4); }
@@ -1506,8 +1508,8 @@ src="https://www.facebook.com/tr?id=1495316694807740&ev=PageView&noscript=1"
     <a href="/blog-que-faire-a-pezenas" style="color:rgba(255,255,255,.65);font-size:.72rem;text-decoration:none;letter-spacing:.05em;">Que faire à Pézenas</a>
   </div>
   <div class="footer-social">
-    <a href="https://www.instagram.com/suite_santorini/" target="_blank" rel="noopener" aria-label="Instagram Suite Santorini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4zM17.3 6.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7C8.3 24 8.7 24 12 24s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0z"/></svg>Instagram</a>
-    <a href="https://www.tiktok.com/@suite_santorini" target="_blank" rel="noopener" aria-label="TikTok Suite Santorini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.3a5.6 5.6 0 0 1-3.4-3.2V2.8h-3.3v13.5a2.8 2.8 0 1 1-2-2.7V10.2a6.1 6.1 0 1 0 5.3 6V9.5a8.9 8.9 0 0 0 5.1 1.6V7.8a5.6 5.6 0 0 1-1.7-1.5z"/></svg>TikTok</a>
+    <a class="soc-ig" href="https://www.instagram.com/suite_santorini/" target="_blank" rel="noopener" aria-label="Instagram Suite Santorini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4zM17.3 6.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7C8.3 24 8.7 24 12 24s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0z"/></svg>Instagram</a>
+    <a class="soc-tt" href="https://www.tiktok.com/@suite_santorini" target="_blank" rel="noopener" aria-label="TikTok Suite Santorini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.3a5.6 5.6 0 0 1-3.4-3.2V2.8h-3.3v13.5a2.8 2.8 0 1 1-2-2.7V10.2a6.1 6.1 0 1 0 5.3 6V9.5a8.9 8.9 0 0 0 5.1 1.6V7.8a5.6 5.6 0 0 1-1.7-1.5z"/></svg>TikTok</a>
   </div>
   <p>© 2026 Suite Santorini — Tous droits réservés</p>
 </footer>
