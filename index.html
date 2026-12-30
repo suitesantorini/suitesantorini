@@ -468,12 +468,23 @@
   .hero { position: relative; height: 100vh; min-height: 700px; display: flex; align-items: flex-end; overflow: hidden; }
   .hero-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.6s ease; }
   .hero-slide.active { opacity: 1; }
+  .hero-video, .hero-vshade { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+  .hero-video { object-fit: cover; }
+  .hero-vshade { background: linear-gradient(to bottom, rgba(10,20,50,0.1) 0%, rgba(10,20,50,0.3) 50%, rgba(10,20,50,0.78) 100%); }
+  .hero.has-video .hero-video, .hero.has-video .hero-vshade { display: block; }
+  .hero.has-video .hero-slide, .hero.has-video .hero-dots { display: none; }
   .hero-slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,20,50,0.1) 0%, rgba(10,20,50,0.3) 50%, rgba(10,20,50,0.78) 100%); }
   .hero-content { position: relative; z-index: 2; padding: 0 4rem 5rem; max-width: 750px; animation: fadeUp 1.2s ease both; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
   .hero-tag { display: inline-block; font-size: 0.63rem; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1.2rem; border-bottom: 1px solid rgba(201,169,110,0.5); padding-bottom: 0.4rem; }
   .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 300; line-height: 1.05; color: var(--white); margin-bottom: 1.2rem; }
   .hero h1 em { font-style: italic; color: var(--gold-light); }
+  @media (min-width: 901px) {
+    .hero { padding-top: 7rem; }
+    .hero-content { max-width: 1180px; }
+    .hero h1 { font-size: clamp(2.6rem, min(5vw, 8.5vh), 5.5rem); }
+    .hero-sub { margin-bottom: 2rem; }
+  }
   .hero-sub { font-size: 0.9rem; font-weight: 200; color: rgba(255,255,255,0.75); margin-bottom: 2.5rem; line-height: 1.7; max-width: 460px; }
   .hero-actions { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
   .btn-primary { display: inline-block; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white); background: var(--gold); padding: 1rem 2.5rem; text-decoration: none; transition: all 0.3s; }
@@ -752,6 +763,8 @@ src="https://www.facebook.com/tr?id=1495316694807740&ev=PageView&noscript=1"
   <div class="hero-slide" data-bg="img-6c8ca8c4.webp"></div>
   <div class="hero-slide" data-bg="https://a0.muscache.com/im/pictures/hosting/Hosting-1544195021378079668/original/64d982f0-6b91-44d4-9110-010949cc7f28.jpeg?im_w=1200"></div>
 
+  <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="hero-poster.jpg" aria-hidden="true" tabindex="-1"></video>
+  <div class="hero-vshade"></div>
   <div class="hero-content">
     <div class="hero-tag">🇬🇷 Pézenas, Occitanie — Love Room de Luxe</div>
     <h1>Suite <em>Santorini</em> —<br>Love Room Jacuzzi Privatif<br><em>à Pézenas</em></h1>
@@ -1629,7 +1642,28 @@ function goTo(n) {
   slides[curr].classList.add('active');
   dotsEl.children[curr].classList.add('active');
 }
-setInterval(() => goTo((curr + 1) % slides.length), 5000);
+// Vidéo d'accueil : uniquement sur téléphone, sans son, jamais en mode économie de données
+const heroEl = document.querySelector('.hero');
+const hv = document.getElementById('heroVideo');
+const wantVideo = matchMedia('(max-width: 900px)').matches
+  && !matchMedia('(prefers-reduced-motion: reduce)').matches
+  && !(navigator.connection && navigator.connection.saveData);
+if (wantVideo && hv) {
+  heroEl.classList.add('has-video');
+  hv.addEventListener('error', function () { heroEl.classList.remove('has-video'); });
+  window.addEventListener('load', function () {
+    hv.preload = 'auto';
+    hv.src = 'https://cdn.jsdelivr.net/gh/suitesantorini/suitesantorini@58b1bb94b2668fd3d13943257abbacc78ba13279/hero-mobile.mp4';
+    hv.play().catch(function () {});
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      if (!hv.src) return;
+      if (e[0].isIntersecting) hv.play().catch(function () {}); else hv.pause();
+    }).observe(heroEl);
+  }
+}
+setInterval(() => { if (!heroEl.classList.contains('has-video')) goTo((curr + 1) % slides.length); }, 5000);
 
 // ── Nav scroll ──
 const nav = document.getElementById('navbar');
